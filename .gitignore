@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Flask / local
+instance/
+*.log
+.env
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Generated reports (only the one created at runtime in the project root;
+# the sample under docs/ is kept)
+/audit_report.html
+
+# Local helper script, not part of the project
+setup_git.bat
