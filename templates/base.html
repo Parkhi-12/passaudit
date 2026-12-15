@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}PassAudit{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">&#9919;</span>
+      <div>
+        <div class="brand-name">PassAudit</div>
+        <div class="brand-sub">Password Security Auditing Toolkit</div>
+      </div>
+    </div>
+    <nav>
+      <a href="{{ url_for('index') }}" class="{{ 'active' if request.path == '/' }}">Home</a>
+      <a href="{{ url_for('identify') }}" class="{{ 'active' if request.path == '/identify' }}">Identify</a>
+      <a href="{{ url_for('crack') }}" class="{{ 'active' if request.path == '/crack' }}">Crack</a>
+      <a href="{{ url_for('strength_view') }}" class="{{ 'active' if request.path == '/strength' }}">Strength</a>
+      <a href="{{ url_for('breach') }}" class="{{ 'active' if request.path == '/breach' }}">Breach</a>
+      <a href="{{ url_for('report_view') }}" class="{{ 'active' if request.path == '/report' }}">Report</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="sitefoot">
+    PassAudit &middot; For educational use on your own systems only.
+    No password you type here is stored or transmitted, except the first 5
+    characters of a SHA-1 hash sent to the breach API.
+  </footer>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
