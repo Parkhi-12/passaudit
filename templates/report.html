@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}PassAudit - Report{% endblock %}
+{% block content %}
+<h2>Audit Report</h2>
+<p class="lede">Findings collected during this session, mapped to CWE weakness
+   identifiers. Run checks on the other tabs and they appear here.</p>
+
+<table class="meta-box">
+  <tr><td>Auditor</td><td><b>{{ auditor.name }}</b></td>
+      <td>SAP ID</td><td><b>{{ auditor.sap_id }}</b></td></tr>
+  <tr><td>Subject</td><td><b>{{ auditor.subject }}</b></td>
+      <td>Instructor</td><td><b>{{ auditor.instructor }}</b></td></tr>
+</table>
+
+{% if cleared %}<div class="banner info">Report cleared.</div>{% endif %}
+
+{% if findings %}
+  <table class="data">
+    <thead><tr><th>#</th><th>Finding</th><th>Severity</th><th>Detail</th></tr></thead>
+    <tbody>
+    {% for f in findings %}
+      <tr>
+        <td>{{ loop.index }}</td>
+        <td>{{ f.title }}</td>
+        <td><span class="pill pill-sev-{{ f.severity|lower }}">{{ f.severity }}</span></td>
+        <td>{{ f.detail }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+
+  <div class="actions">
+    <a class="btn" href="{{ url_for('report_download') }}">Download HTML report</a>
+    <a class="btn btn-ghost" href="{{ url_for('report_clear') }}">Clear findings</a>
+  </div>
+{% else %}
+  <div class="empty">
+    No findings yet. Crack a sample hash, analyse a weak password, or run a breach
+    check, then come back here.
+  </div>
+{% endif %}
+{% endblock %}

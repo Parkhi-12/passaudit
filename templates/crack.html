@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}PassAudit - Crack{% endblock %}
+{% block content %}
+<h2>Hash Cracker</h2>
+<p class="lede">Attempt to recover the plaintext behind a hash. Use the sample
+   hashes in <code>samples/sample_hashes.txt</code> to see it work.</p>
+
+<form method="post" class="panel">
+  <label for="hash_value">Target hash</label>
+  <input type="text" id="hash_value" name="hash_value" value="{{ form.hash_value }}"
+         placeholder="paste a hash here" autocomplete="off" spellcheck="false">
+
+  <div class="row">
+    <div>
+      <label for="algo">Algorithm</label>
+      <select name="algo" id="algo">
+        {% for a in algos %}
+          <option value="{{ a }}" {{ 'selected' if form.algo == a }}>{{ a.upper() }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div>
+      <label for="mode">Attack mode</label>
+      <select name="mode" id="mode">
+        <option value="dictionary" {{ 'selected' if form.mode == 'dictionary' }}>Dictionary + rules</option>
+        <option value="brute" {{ 'selected' if form.mode == 'brute' }}>Brute force (up to 4 chars)</option>
+      </select>
+    </div>
+  </div>
+
+  <button type="submit">Start attack</button>
+</form>
+
+{% if result %}
+  <div class="result">
+    {% if result.found %}
+      <div class="banner good">
+        <span class="big">Cracked</span>
+        Password recovered: <code class="cracked">{{ result.password }}</code>
+      </div>
+    {% elif result.note %}
+      <div class="banner info">{{ result.note }}</div>
+    {% else %}
+      <div class="banner bad"><span class="big">Not found</span>
+        The plaintext is not in the wordlist or key space tried.</div>
+    {% endif %}
+
+    <table class="data stats">
+      <tr><td>Attempts</td><td><b>{{ "{:,}".format(result.attempts) }}</b></td></tr>
+      <tr><td>Time taken</td><td><b>{{ result.seconds }} s</b></td></tr>
+      <tr><td>Guess rate</td><td><b>{{ "{:,}".format(result.rate) }} / s</b></td></tr>
+    </table>
+
+    {% if result.found %}
+      {% if form.algo == 'bcrypt' %}
+        <p class="hint">Notice the guess rate: far lower than a fast hash. bcrypt
+          is deliberately slow, so each guess costs the attacker real time. The
+          password still fell because it was weak and sat in the wordlist, but
+          the same list against bcrypt is orders of magnitude more expensive than
+          against MD5. This is exactly why passwords should be stored with a slow,
+          salted hash.</p>
+      {% else %}
+        <p class="hint">This hash was recovered almost instantly. A fast, unsalted
+          hash like MD5 or SHA-1 gives an attacker essentially no slowdown, so the
+          only real defence is the strength of the password itself.</p>
+      {% endif %}
+    {% endif %}
+  </div>
+{% endif %}
+{% endblock %}

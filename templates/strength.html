@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}PassAudit - Strength{% endblock %}
+{% block content %}
+<h2>Strength Analyser</h2>
+<p class="lede">Measure how much work it would take to guess a password.</p>
+
+<form method="post" class="panel">
+  <label for="password">Password</label>
+  <input type="text" id="password" name="password" value="{{ password }}"
+         placeholder="type a password to analyse" autocomplete="off" spellcheck="false">
+  <button type="submit">Analyse</button>
+</form>
+
+{% if result %}
+  <div class="result">
+    <div class="meter meter-{{ result.score }}">
+      <div class="meter-fill"></div>
+    </div>
+    <p class="verdict verdict-{{ result.score }}">{{ result.verdict }}</p>
+
+    <table class="data stats">
+      <tr><td>Length</td><td><b>{{ result.length }}</b></td></tr>
+      <tr><td>Character pool</td><td><b>{{ result.pool }}</b></td></tr>
+      <tr><td>Entropy</td><td><b>{{ result.entropy }} bits</b></td></tr>
+      <tr><td>Character classes</td>
+        <td>
+          {% for name, present in result.classes.items() %}
+            <span class="pill {{ 'pill-high' if present else 'pill-off' }}">{{ name }}</span>
+          {% endfor %}
+        </td></tr>
+    </table>
+
+    <h4>Estimated time to crack</h4>
+    {% if result.is_common %}
+      <p class="hint">These figures assume a brute-force search of the full key
+        space. They do not apply here: this password is in the common-password
+        list, so a dictionary attack finds it almost instantly regardless of its
+        entropy. High entropy only helps when the password is actually random.</p>
+    {% endif %}
+    <table class="data">
+      <thead><tr><th>Attacker scenario</th><th>Time</th></tr></thead>
+      <tbody>
+      {% for scenario, t in result.crack_times.items() %}
+        <tr><td>{{ scenario }}</td><td><b>{{ t }}</b></td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+
+    <h4>Recommendations</h4>
+    <ul class="tips">
+      {% for tip in result.suggestions %}<li>{{ tip }}</li>{% endfor %}
+    </ul>
+  </div>
+{% endif %}
+{% endblock %}

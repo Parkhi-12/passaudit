@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}PassAudit - Home{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>Audit your passwords before an attacker does.</h1>
+  <p class="lede">
+    PassAudit brings four password-security checks into one place. Identify an
+    unknown hash, try to crack it, measure how strong a password really is, and
+    see whether it has already leaked in a public breach. Findings roll up into
+    a CWE-mapped report.
+  </p>
+</section>
+
+<section class="cards">
+  <a class="card" href="{{ url_for('identify') }}">
+    <h3>Hash Identifier</h3>
+    <p>Work out which algorithm produced a captured hash, the first step before
+       any cracking attempt.</p>
+  </a>
+  <a class="card" href="{{ url_for('crack') }}">
+    <h3>Hash Cracker</h3>
+    <p>Run a dictionary attack with mutation rules, or a short brute force, against
+       MD5, SHA, NTLM and bcrypt.</p>
+  </a>
+  <a class="card" href="{{ url_for('strength_view') }}">
+    <h3>Strength Analyser</h3>
+    <p>Entropy, character pool and estimated crack time at realistic attacker
+       speeds, with concrete advice.</p>
+  </a>
+  <a class="card" href="{{ url_for('breach') }}">
+    <h3>Breach Check</h3>
+    <p>Look a password up in Have I Been Pwned using k-anonymity, so the password
+       itself never leaves your machine.</p>
+  </a>
+</section>
+
+<section class="note">
+  <h4>How to read the results</h4>
+  <p>Each weak finding is recorded and mapped to a <b>CWE</b> weakness identifier
+     on the Report tab, the same vocabulary used in professional penetration
+     testing reports. Export the report as a standalone HTML file when you are done.</p>
+</section>
+{% endblock %}

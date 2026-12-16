@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}PassAudit - Identify{% endblock %}
+{% block content %}
+<h2>Hash Identifier</h2>
+<p class="lede">Paste a hash and PassAudit will suggest which algorithm produced it,
+   based on its length and structure.</p>
+
+<form method="post" class="panel">
+  <label for="hash_value">Hash</label>
+  <input type="text" id="hash_value" name="hash_value" value="{{ value }}"
+         placeholder="e.g. 5f4dcc3b5aa765d61d8327deb882cf99" autocomplete="off" spellcheck="false">
+  <button type="submit">Identify</button>
+</form>
+
+{% if result %}
+  <div class="result">
+    <div class="result-head">
+      <span>Input length: <b>{{ result.length }}</b> characters</span>
+    </div>
+    {% if result.candidates %}
+      <table class="data">
+        <thead><tr><th>Likely algorithm</th><th>Confidence</th><th>Notes</th></tr></thead>
+        <tbody>
+        {% for c in result.candidates %}
+          <tr>
+            <td><b>{{ c.name }}</b></td>
+            <td><span class="pill pill-{{ c.confidence|lower }}">{{ c.confidence }}</span></td>
+            <td>{{ c.note }}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+      <p class="hint">When two algorithms share a length (MD5 and NTLM are both
+        32 hex characters), context decides: a hash dumped from Windows is almost
+        certainly NTLM.</p>
+    {% else %}
+      <p class="bad">No known algorithm matches that format. Check for extra spaces
+         or a salt prefix.</p>
+    {% endif %}
+  </div>
+{% endif %}
+{% endblock %}

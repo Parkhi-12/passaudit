@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}PassAudit - Breach{% endblock %}
+{% block content %}
+<h2>Breach Check</h2>
+<p class="lede">Check whether a password has appeared in known data breaches,
+   using the Have I Been Pwned range API. Needs an internet connection.</p>
+
+<div class="note small">
+  <b>Privacy:</b> your password is hashed with SHA-1 on this machine. Only the
+  first 5 characters of that hash are sent to the API. The password itself never
+  leaves your computer. This is called <i>k-anonymity</i>.
+</div>
+
+<form method="post" class="panel">
+  <label for="password">Password</label>
+  <input type="text" id="password" name="password" value="{{ password }}"
+         placeholder="password to look up" autocomplete="off" spellcheck="false">
+  <button type="submit">Check</button>
+</form>
+
+{% if result %}
+  <div class="result">
+    {% if not result.ok %}
+      <div class="banner info">{{ result.error }}</div>
+    {% elif result.breached %}
+      <div class="banner bad">
+        <span class="big">Compromised</span>
+        Seen <b>{{ "{:,}".format(result.count) }}</b> times in known breaches.
+      </div>
+      <p class="hint">Any password in a breach corpus is already in every
+        attacker's wordlist. It should never be reused anywhere.</p>
+    {% else %}
+      <div class="banner good">
+        <span class="big">Not found</span>
+        This password did not appear in the breach dataset.
+      </div>
+      <p class="hint">Not appearing is good, but it is not proof of strength. A
+        brand-new weak password can still be guessed. Check it on the Strength tab too.</p>
+    {% endif %}
+  </div>
+{% endif %}
+{% endblock %}
