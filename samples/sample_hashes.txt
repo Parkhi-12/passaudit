@@ -1,0 +1,10 @@
+# Sample hashes for the PassAudit demo.
+# Each is a hash of a password that lives in wordlists/common-passwords.txt,
+# so the dictionary attack will crack it. Format: algo : hash
+
+md5 : 5f4dcc3b5aa765d61d8327deb882cf99
+sha1 : 8d6e34f987851aa599257d3831a1af040886842f
+sha256 : daaad6e5604e8e17bd9f108d91e26afe6281dac8fda0091040a7a6d7bd9b43b5
+sha512 : f3c742675b9a289396e62590241783a27e8088bd024b3593d1c4f3de65a0191bd37c4f90f314639f160afcb1244347ffecd3a4a70206a6c231026b3e4a15d5d2
+ntlm : a3a685f89364d4a5182b028fbe79ac38
+bcrypt : $2b$08$oXOfdI1UHEq3mpA0M2goPOm.PYJSmIoHmL/ctWbzkUZeAPSyzJ3b.
